@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3eddf">
+    <meta name="description" content="LingoFlow — a universal translation broadside for curious minds and careful words.">
+    <title>LingoFlow — Universal Translation Broadside</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="masthead" id="top">
+        <div class="masthead-meta">
+          <span class="issue-line"><span class="meta-mark">✳</span> VOL. I &nbsp;·&nbsp; NO. 001</span>
+          <span class="edition-date" id="edition-date">THE DAILY EDITION</span>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch theme">
+            <svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.1A8.4 8.4 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"/></svg>
+            <svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+            <span class="theme-label">Night ink</span>
+          </button>
+        </div>
+        <div class="masthead-title-wrap">
+          <span class="masthead-flourish flourish-left" aria-hidden="true">❧</span>
+          <div class="masthead-title-group">
+            <p class="masthead-kicker">A journal for words without borders</p>
+            <a class="brand-title" href="#top">LINGOFLOW</a>
+            <p class="brand-tagline">UNIVERSAL TRANSLATION BROADSIDE</p>
+          </div>
+          <span class="masthead-flourish flourish-right" aria-hidden="true">❧</span>
+        </div>
+        <div class="masthead-bottom">
+          <span>EST. FOR THE CURIOUS</span><span class="masthead-star">✳ &nbsp; ✳ &nbsp; ✳</span><span>WORDS TRAVEL. MEANING REMAINS.</span>
+        </div>
+      </header>
+
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-active" href="#translate">Translate</a>
+        <a href="#daily-edition">Daily Edition</a>
+        <a href="#literary-review">Literary Review</a>
+        <a href="#botanica">Botanica &amp; Culture</a>
+        <a href="#archives">Archives</a>
+        <a href="#glossary">Glossary</a>
+      </nav>
+
+      <main>
+        <section class="translation-section section-frame" id="translate" aria-labelledby="translator-heading">
+          <div class="section-topline">
+            <span class="section-index">01 &nbsp; / &nbsp; THE TRANSLATION DESK</span>
+            <span class="topline-note"><span class="live-dot"></span> A WORLD OF WORDS, AT YOUR DESK</span>
+          </div>
+          <div class="translator-heading-row">
+            <div>
+              <p class="eyebrow">YOUR WORDS, ON THEIR WAY</p>
+              <h1 id="translator-heading">Let language <em>travel.</em></h1>
+              <p class="heading-deck">A thoughtful little press for words that want to go places.</p>
+            </div>
+            <div class="desk-stamp" aria-label="Translation desk, open daily">
+              <span>THE</span><strong>WORD<br>DESK</strong><span>OPEN DAILY · EST. MMXXIV</span>
+            </div>
+          </div>
+
+          <div class="translation-tools">
+            <article class="language-panel source-panel" aria-label="Text to translate">
+              <div class="panel-top">
+                <div class="language-picker" data-picker="source">
+                  <button class="language-trigger" type="button" aria-expanded="false" aria-haspopup="listbox" aria-label="Choose source language">
+                    <span class="language-symbol">A</span><span class="selected-language">Loading languages…</span><span class="chevron">⌄</span>
+                  </button>
+                  <div class="language-menu" role="dialog" aria-label="Choose source language" hidden>
+                    <label class="sr-only">Search languages<input class="language-search" type="search" placeholder="Find a language…" autocomplete="off"></label>
+                    <div class="language-options" role="listbox"></div>
+                  </div>
+                </div>
+                <span class="panel-caption">FROM THE ORIGINAL</span>
+              </div>
+              <label class="sr-only" for="source-text">Text to translate</label>
+              <textarea id="source-text" maxlength="5000" placeholder="Write or paste something worth sharing…" spellcheck="true"></textarea>
+              <div class="panel-footer">
+                <div class="source-actions">
+                  <button class="text-action" id="clear-button" type="button" title="Clear text">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"/></svg><span>Clear</span>
+                  </button>
+                  <button class="text-action" id="upload-button" type="button" title="Upload a .txt document">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></svg><span>Open .txt</span>
+                  </button>
+                  <input id="file-input" type="file" accept=".txt,text/plain" hidden>
+                  <button class="text-action" id="source-speak" type="button" title="Listen to source text">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Zm13-1a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg><span>Listen</span>
+                  </button>
+                </div>
+                <span class="character-count" id="source-count">0 / 5000</span>
+              </div>
+            </article>
+
+            <div class="translation-spine">
+              <button class="swap-button" id="swap-button" type="button" aria-label="Swap source and target languages" title="Swap languages">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h13l-3-3m3 3-3 3M17 17H4l3 3m-3-3 3-3"/></svg>
+              </button>
+              <span class="spine-rule"></span>
+              <span class="spine-ornament">✳</span>
+              <span class="spine-rule"></span>
+            </div>
+
+            <article class="language-panel target-panel" aria-label="Translated text">
+              <div class="panel-top">
+                <div class="language-picker" data-picker="target">
+                  <button class="language-trigger" type="button" aria-expanded="false" aria-haspopup="listbox" aria-label="Choose target language">
+                    <span class="language-symbol">文</span><span class="selected-language">Loading languages…</span><span class="chevron">⌄</span>
+                  </button>
+                  <div class="language-menu" role="dialog" aria-label="Choose target language" hidden>
+                    <label class="sr-only">Search languages<input class="language-search" type="search" placeholder="Find a language…" autocomplete="off"></label>
+                    <div class="language-options" role="listbox"></div>
+                  </div>
+                </div>
+                <span class="panel-caption">IN A NEW VOICE</span>
+              </div>
+              <div class="translation-output" id="translated-text" aria-live="polite" aria-label="Translated text">Your translation will appear here, ready for its next journey.</div>
+              <div class="panel-footer">
+                <div class="source-actions">
+                  <button class="text-action" id="copy-button" type="button" title="Copy translated text">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="1"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3"/></svg><span>Copy</span>
+                  </button>
+                  <button class="text-action" id="target-speak" type="button" title="Listen to translation">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 4V6l-5 4H4Zm13-1a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12"/></svg><span>Listen</span>
+                  </button>
+                  <button class="text-action favorite-action" id="favorite-button" type="button" title="Save to favourites" aria-pressed="false">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></svg><span>Save</span>
+                  </button>
+                </div>
+                <span class="character-count" id="target-count">0 characters</span>
+              </div>
+            </article>
+          </div>
+          <div class="translate-action-row">
+            <p class="shortcut-note"><kbd>⌘</kbd> + <kbd>↵</kbd> <span>to translate</span></p>
+            <button class="translate-button" id="translate-button" type="button">
+              <span class="button-label">Translate this passage</span>
+              <svg class="icon arrow-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+            </button>
+            <p class="privacy-note"><span>✦</span> Words kept on your device</p>
+          </div>
+          <div class="status-message" id="status-message" role="status" aria-live="polite" hidden></div>
+          <div class="translator-colophon">
+            <span>ONE SENTENCE OR FIVE THOUSAND CHARACTERS</span><span>✧ &nbsp; ✧ &nbsp; ✧</span><span>POWERED BY YOUR EXISTING TRANSLATION PRESS</span>
+          </div>
+        </section>
+
+        <section class="daily-section section-frame editorial-section reveal" id="daily-edition" aria-labelledby="daily-heading">
+          <div class="section-topline">
+            <span class="section-index">02 &nbsp; / &nbsp; DAILY EDITION</span><span class="topline-note">A SMALL DISPATCH FROM THE WORLD OF WORDS</span>
+          </div>
+          <div class="daily-grid">
+            <article class="word-of-day">
+              <p class="eyebrow">TODAY'S WORD</p>
+              <span class="word-language">JAPANESE &nbsp;·&nbsp; 名詞</span>
+              <h2 id="daily-heading">Komorebi</h2>
+              <p class="word-pronunciation">ko-mo-re-bi &nbsp; / &nbsp; 木漏れ日</p>
+              <p class="word-meaning">The scattered sunlight that filters through leaves and branches.</p>
+              <p class="word-note">A whole little landscape, held inside a single word.</p>
+            </article>
+            <article class="daily-feature">
+              <p class="eyebrow">THE LANGUAGE OBSERVER</p>
+              <h3>Every language has its own kind of weather.</h3>
+              <p>Some words arrive like a forecast. <em>Komorebi</em> catches a particular light; the Portuguese <em>saudade</em> carries the weather of longing. To learn a word is sometimes to notice a feeling the world had been making all along.</p>
+              <div class="byline"><span>NOTES FROM THE EDITOR'S DESK</span><span>•</span><span>3 MIN READ</span></div>
+            </article>
+            <aside class="expression-column">
+              <p class="eyebrow">EXPRESSIONS IN PASSING</p>
+              <div class="expression-entry"><span class="expression-lang">FRENCH</span><p>« L'esprit de l'escalier »</p><small>The perfect reply that comes to you only after you've left.</small></div>
+              <div class="expression-entry"><span class="expression-lang">DUTCH</span><p>« Uitwaaien »</p><small>To go out into the wind and clear your head.</small></div>
+              <div class="expression-entry"><span class="expression-lang">TAGALOG</span><p>« Kilig »</p><small>The delicious flutter of an exciting moment.</small></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="literary-section section-frame editorial-section reveal" id="literary-review" aria-labelledby="literary-heading">
+          <div class="section-topline">
+            <span class="section-index">03 &nbsp; / &nbsp; LITERARY REVIEW</span><span class="topline-note">ON THE ART OF CARRYING MEANING</span>
+          </div>
+          <div class="literary-grid">
+            <div class="literary-copy">
+              <p class="eyebrow">THE TRANSLATOR'S MARGIN</p>
+              <h2 id="literary-heading">A sentence changes clothes.<br><em>Its soul makes the crossing.</em></h2>
+              <p>To translate literature is to listen for the music beneath the words. A phrase may keep its meaning and still change its rhythm; a metaphor may find a new home in a different garden.</p>
+              <p>Each language offers its own window on the ordinary. The translator's work is not to make every window alike, but to help us look through another one.</p>
+              <a class="editorial-link" href="#glossary">Read the word notebook <span>→</span></a>
+            </div>
+            <figure class="ink-illustration">
+              <svg viewBox="0 0 460 310" role="img" aria-labelledby="book-art-title">
+                <title id="book-art-title">An open book surrounded by curling botanical stems</title>
+                <path class="art-stem" d="M229 262c-15-39-21-85-9-124 9-30 6-61-6-94m17 218c20-48 38-79 77-113 19-16 34-38 39-63m-123 170c-28-36-55-54-87-75-26-17-44-44-50-74m149 145c-1-34 2-59 17-88m-47 83c-12-29-28-46-50-62"/>
+                <path class="art-leaf" d="M215 133c-35-6-49-25-49-49 29 1 48 18 49 49Zm18 42c36-5 57-23 64-49-31-2-55 16-64 49Zm-69-27c-27-5-45-21-51-45 26-1 45 15 51 45Zm112 7c28-12 40-34 37-57-25 8-40 29-37 57Zm-56-90c-19-20-19-44-5-65 19 18 22 42 5 65Zm-22 136c-29-3-50-17-61-39 28-4 51 10 61 39Z"/>
+                <path class="art-book" d="M96 191c41-19 83-15 134 4v77c-48-19-90-22-134-3Zm268 0c-41-19-83-15-134 4v77c48-19 90-22 134-3Z"/>
+                <path class="art-page" d="M106 199c37-14 74-11 115 4v58c-40-14-77-17-115-2Zm248 0c-37-14-74-11-115 4v58c40-14 77-17 115-2Z"/>
+                <path class="art-detail" d="M124 213c27-7 54-5 79 4m-79 10c26-6 52-4 78 4m-78 9c26-5 51-3 76 5m131-28c-27-7-54-5-79 4m79 10c-26-6-52-4-78 4m78 9c-26-5-51-3-76 5"/>
+                <circle class="art-sun" cx="230" cy="60" r="9"/><path class="art-sun" d="M230 42v-9m0 54v-9m-18-18h-9m54 0h-9"/>
+              </svg>
+              <figcaption>THE PAGE IS A PLACE TO BEGIN AGAIN</figcaption>
+            </figure>
+          </div>
+          <div class="literary-quote"><span class="quote-mark">“</span><p>Language is the dress of thought.</p><span class="quote-credit">— SAMUEL JOHNSON, OF WORDS &amp; THEIR WAYS</span></div>
+        </section>
+
+        <section class="botanica-section section-frame editorial-section reveal" id="botanica" aria-labelledby="botanica-heading">
+          <div class="section-topline">
+            <span class="section-index">04 &nbsp; / &nbsp; BOTANICA &amp; CULTURE</span><span class="topline-note">ROOTED WORDS, GROWING STORIES</span>
+          </div>
+          <div class="botanica-grid">
+            <div class="botanical-engraving" aria-hidden="true">
+              <svg viewBox="0 0 260 290">
+                <path d="M130 268c4-63-4-113 6-171 4-21 1-44-8-69m1 191c-29-31-55-43-88-54m91 24c23-34 42-49 76-68m-81 9c-20-31-36-48-65-63m74 23c18-35 33-50 63-70" class="engraving-stem"/>
+                <path d="M126 184c-37-3-58-22-66-52 35-2 59 17 66 52Zm13-42c35-13 51-36 49-67-32 9-49 33-49 67Zm-27-38C82 91 61 75 55 47c31 2 53 21 57 57Zm44 67c9-34 30-54 62-59-5 33-28 55-62 59Zm-23-111c-20-18-24-43-11-68 21 18 27 43 11 68Zm-3 165c-26-24-34-50-25-80 25 19 35 48 25 80Z" class="engraving-leaf"/>
+                <path d="M128 268h34m-34 0H98m29 0-13 15m13-15 12 15" class="engraving-detail"/>
+              </svg>
+            </div>
+            <div class="botanica-copy">
+              <p class="eyebrow">FIELD NOTES · 01</p>
+              <h2 id="botanica-heading">A garden grows<br>in every <em>language.</em></h2>
+              <p>Across cultures, a plant is never only a plant. It can be a season, a welcome, a remedy, or a remembered place. The words we give to growing things tell us what we have learned to notice.</p>
+            </div>
+            <div class="culture-notes">
+              <article><span class="note-number">01</span><div><h3>Lotus &amp; renewal</h3><p>In South Asian traditions, the lotus carries a story of beauty rising from still water.</p></div></article>
+              <article><span class="note-number">02</span><div><h3>Olive &amp; welcome</h3><p>From the Mediterranean, an evergreen emblem of peace, hospitality, and long summers.</p></div></article>
+              <article><span class="note-number">03</span><div><h3>Plum blossom &amp; spring</h3><p>In East Asian poetry, its first blooms promise that winter is already loosening its hold.</p></div></article>
+            </div>
+          </div>
+        </section>
+
+        <section class="glossary-section section-frame editorial-section reveal" id="glossary" aria-labelledby="glossary-heading">
+          <div class="section-topline">
+            <span class="section-index">05 &nbsp; / &nbsp; THE GLOSSARY</span><span class="topline-note">A POCKET NOTEBOOK OF WORDS</span>
+          </div>
+          <div class="glossary-heading-row">
+            <div><p class="eyebrow">COLLECTED CURIOSITIES</p><h2 id="glossary-heading">Words worth <em>keeping.</em></h2></div>
+            <label class="glossary-search-wrap">
+              <span class="sr-only">Search glossary</span>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
+              <input id="glossary-search" type="search" placeholder="Search the notebook…" autocomplete="off">
+            </label>
+          </div>
+          <p class="glossary-notice"><span>✳</span> A small editorial collection — these are cultural notes, not live translations.</p>
+          <div class="glossary-grid" id="glossary-grid">
+            <article class="glossary-entry" data-search="saudade portuguese longing nostalgia">
+              <div class="glossary-entry-top"><span>PORTUGUESE</span><span>01</span></div><h3>Saudade</h3><p class="glossary-meaning">A tender, lingering longing for someone or something absent; a feeling threaded with affection.</p><p class="glossary-example">“A saudade for the summer evenings of home.”</p>
+            </article>
+            <article class="glossary-entry" data-search="ikigai japanese purpose meaning life">
+              <div class="glossary-entry-top"><span>JAPANESE</span><span>02</span></div><h3>Ikigai</h3><p class="glossary-meaning">A reason for being; the sense of purpose that gives each day its shape.</p><p class="glossary-example">“She found her ikigai in teaching children to read.”</p>
+            </article>
+            <article class="glossary-entry" data-search="meraki greek care creativity">
+              <div class="glossary-entry-top"><span>GREEK</span><span>03</span></div><h3>Meraki</h3><p class="glossary-meaning">To do something with soul, creativity, and care — to leave a little of yourself in the work.</p><p class="glossary-example">“The table was set with meraki, every small detail considered.”</p>
+            </article>
+            <article class="glossary-entry" data-search="hiraeth welsh home longing belonging">
+              <div class="glossary-entry-top"><span>WELSH</span><span>04</span></div><h3>Hiraeth</h3><p class="glossary-meaning">A homesickness for a home that may never have existed, or can no longer be reached.</p><p class="glossary-example">“The old melody stirred a quiet hiraeth.”</p>
+            </article>
+          </div>
+          <p class="glossary-empty" id="glossary-empty" hidden>No entries in this little notebook match your search.</p>
+        </section>
+
+        <section class="archives-section section-frame editorial-section reveal" id="archives" aria-labelledby="archives-heading">
+          <div class="section-topline">
+            <span class="section-index">06 &nbsp; / &nbsp; THE ARCHIVES</span><span class="topline-note">YOUR PERSONAL SHELF · SAVED ON THIS DEVICE</span>
+          </div>
+          <div class="archive-heading-row">
+            <div><p class="eyebrow">A PRIVATE COLLECTION</p><h2 id="archives-heading">The words <em>you've carried.</em></h2></div>
+            <span class="archive-seal">LINGOFLOW<br>ARCHIVE<br><small>LOCAL EDITION</small></span>
+          </div>
+          <div class="archive-tabs" role="tablist" aria-label="Archive collection">
+            <button class="archive-tab is-active" id="history-tab" type="button" role="tab" aria-selected="true" aria-controls="history-list">Recent translations <span id="history-total">0</span></button>
+            <button class="archive-tab" id="favorites-tab" type="button" role="tab" aria-selected="false" aria-controls="favorites-list">Favourites <span id="favorites-total">0</span></button>
+          </div>
+          <div class="archive-list" id="history-list" role="tabpanel" aria-labelledby="history-tab"></div>
+          <div class="archive-list" id="favorites-list" role="tabpanel" aria-labelledby="favorites-tab" hidden></div>
+          <p class="archive-empty" id="archive-empty">Your archive is waiting for its first entry. Translate something, then return to find it here.</p>
+          <p class="archive-footnote">Your saved words never leave this browser. Clear them any time.</p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-flourish" aria-hidden="true">❧ &nbsp; ✳ &nbsp; ❧</div>
+        <a class="footer-brand" href="#top">LINGOFLOW</a>
+        <p>UNIVERSAL TRANSLATION BROADSIDE</p>
+        <div class="footer-rule"><span>✦</span></div>
+        <p class="footer-small">MADE FOR WORDS THAT WANT TO TRAVEL &nbsp;·&nbsp; VOL. I</p>
+        <p class="footer-credit">Designed &amp; Developed by Aishwarya K</p>
+        <p class="footer-copyright">© 2026 All Rights Reserved</p>
+        <a class="back-to-top" href="#top">BACK TO THE TOP ↑</a>
+      </footer>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>
