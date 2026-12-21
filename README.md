@@ -6,7 +6,7 @@ LingoFlow is a web-based language translation application designed to make commu
 
 Built with a vintage editorial-inspired design, LingoFlow combines functionality with a unique user experience.
 
-## ✨ Features
+## 💫 Features
 
 - **41 Languages Supported** — Translate between Indian and international languages through a unified language selector.
 - **Instant Translation** — Translate text using the integrated translation engine.
