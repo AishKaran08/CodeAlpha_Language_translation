@@ -245,7 +245,7 @@ h1 em, h2 em { color: var(--red); font-weight: 500; }
 .archive-entry:nth-child(even) { padding-left: 17px; border-left: 1px solid var(--line); }
 .archive-entry-top { display: flex; align-items: center; gap: 7px; color: var(--muted); font: 8px var(--typewriter); letter-spacing: .08em; }
 .archive-entry-top .archive-arrow { color: var(--gold); }
-.archive-entry p { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 7px 0 4px; color: var(--ink); font: 14px/1.5 var(--serif); }
+.archive-entry p { display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin: 7px 0 4px; color: var(--ink); font: 14px/1.5 var(--serif); }
 .archive-entry .archive-output { color: var(--red); }
 .archive-entry-actions { display: flex; gap: 12px; }
 .archive-entry-actions button { padding: 2px 0; border: 0; background: transparent; color: var(--muted); font: 9px var(--typewriter); cursor: pointer; }
